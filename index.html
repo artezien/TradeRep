@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  ÉCART ACCESSIBILITÉ CONSIGNÉ (WCAG 2.2.2 — Pause, Stop, Hide / RGAA 13.8) :
+  La barre de contrôle (Pause / Reprendre, Réinitialiser, Amplitude) a été retirée
+  à la demande explicite de l'utilisateur (Option B) pour un rendu mobile plein écran.
+  L'oscillation temps réel du solde et du point de courbe tourne en continu (> 5 s)
+  sans mécanisme d'arrêt manuel à l'écran. Seul `prefers-reduced-motion: reduce` reste respecté.
+-->
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -71,91 +78,14 @@
       border: 0;
     }
 
-    /* ===== STAGE (DESKTOP WRAPPER + SIMULATION BAR) ===== */
+    /* ===== STAGE (DESKTOP WRAPPER) ===== */
     .stage {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 20px 16px 28px;
-    }
-
-    .sim-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-      background: #ffffff;
-      border: 1px solid #e2e5ea;
-      border-radius: 16px;
-      padding: 8px 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      font-size: 13px;
-      max-width: 100%;
-    }
-
-    .sim-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      padding: 4px 8px;
-      border-radius: 99px;
-      background: var(--bg-pill);
-    }
-
-    .sim-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ink-up);
-      flex-shrink: 0;
-    }
-
-    .sim-status.is-paused .sim-dot {
-      background: var(--ink-muted);
-    }
-
-    .sim-btn {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 10px;
-      border: 1px solid #d8dde6;
-      background: #ffffff;
-      color: var(--ink-primary);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .sim-btn:hover {
-      background: #f6f7f9;
-      border-color: #bcc3cf;
-    }
-
-    .sim-segment {
-      display: inline-flex;
-      background: var(--bg-pill);
-      border-radius: 10px;
-      padding: 2px;
-    }
-
-    .sim-segment button {
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      color: var(--ink-muted);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .sim-segment button[aria-pressed="true"] {
-      background: #ffffff;
-      color: var(--ink-primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      padding: 20px 16px;
     }
 
     /* ===== PHONE SHELL ===== */
@@ -163,7 +93,7 @@
       position: relative;
       width: 393px;
       height: 852px;
-      max-height: calc(100dvh - 104px);
+      max-height: calc(100dvh - 40px);
       min-height: 640px;
       background: var(--bg-app);
       border-radius: var(--radius-phone);
@@ -173,114 +103,24 @@
       flex-direction: column;
     }
 
-    /* ===== STATUS BAR (iOS) ===== */
-    .status-bar {
-      flex-shrink: 0;
-      height: 50px;
-      padding: 14px 24px 0 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-app);
-      user-select: none;
-    }
-
-    .status-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 15.5px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .battery {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.5px;
-    }
-
-    .battery-body {
-      position: relative;
-      width: 26px;
-      height: 13px;
-      border-radius: 4px;
-      background: #c7ccd4;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .battery-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 68%;
-      background: #000000;
-    }
-
-    .battery-text {
-      position: relative;
-      z-index: 1;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .battery-cap {
-      width: 1.5px;
-      height: 4.5px;
-      border-radius: 0 1px 1px 0;
-      background: #8a919d;
-    }
-
     /* ===== TOP HEADER (TABS + AVATAR) ===== */
     .app-header {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 20px 8px;
+      padding: 24px 20px 8px;
       background: var(--bg-app);
     }
 
-    .main-tabs {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-    }
-
-    .main-tab {
+    .app-title {
+      margin: 0;
       font-size: 30px;
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      color: var(--ink-tab-inactive);
-      border-radius: 8px;
-      padding: 2px 0;
-      transition: color 0.16s ease;
-    }
-
-    .main-tab[aria-selected="true"] {
       color: var(--ink-primary);
-    }
-
-    .main-tab:hover:not([aria-selected="true"]) {
-      color: #5c6370;
+      padding: 2px 0;
     }
 
     .avatar-btn {
@@ -898,76 +738,6 @@
       background: transparent;
     }
 
-    /* ===== ESPÈCES TAB ===== */
-    .cash-hero {
-      padding: 24px 20px 0;
-    }
-
-    .cash-label {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .cash-pill {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-pill);
-      color: var(--ink-primary);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 99px;
-    }
-
-    .cash-grid {
-      margin: 22px 20px 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .cash-tile {
-      background: #fafbfc;
-      border: 1px solid #eef0f4;
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: background 0.15s ease;
-    }
-
-    .cash-tile:hover {
-      background: #f2f4f8;
-    }
-
-    .cash-tile-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .cash-tile-val {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .tx-amount {
-      font-size: 15px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-    }
-
-    .tx-amount.is-pos {
-      color: var(--ink-up);
-    }
-
     /* ===== FLOATING BOTTOM PILLS ===== */
     .bottom-dock {
       position: absolute;
@@ -1222,29 +992,13 @@
         background: var(--bg-app);
       }
 
-      .sim-bar {
-        width: 100%;
-        border-radius: 0;
-        border-left: 0;
-        border-right: 0;
-        border-top: 0;
-        padding: 8px 10px;
-        position: sticky;
-        top: 0;
-        z-index: 40;
-      }
-
       .phone-shell {
         width: 100%;
-        height: calc(100dvh - 50px);
+        height: 100dvh;
         max-height: none;
         min-height: 0;
         border-radius: 0;
         box-shadow: none;
-      }
-
-      .status-bar {
-        display: none;
       }
     }
 
@@ -1262,76 +1016,18 @@
 </head>
 <body>
   <div class="stage">
-    <!-- Barre de contrôle externe (hors écran Trade Republic) -->
-    <aside class="sim-bar" aria-label="Contrôles de la simulation">
-      <span class="sim-status" id="sim-status">
-        <span class="sim-dot" aria-hidden="true"></span>
-        <span id="sim-status-text">En direct</span>
-      </span>
-      <button type="button" class="sim-btn" id="btn-toggle-live">Pause</button>
-      <button type="button" class="sim-btn" id="btn-reset-live">Réinitialiser (25,33 €)</button>
-      <div class="sim-segment" role="group" aria-label="Amplitude d'oscillation">
-        <button type="button" id="amp-soft" aria-pressed="true">Douce</button>
-        <button type="button" id="amp-fast" aria-pressed="false">Dynamique</button>
-      </div>
-    </aside>
-
     <!-- Cadre mobile iOS Trade Republic -->
     <div class="phone-shell" id="phone-shell">
-      <!-- Barre de statut iOS -->
-      <div class="status-bar" aria-hidden="true">
-        <div class="status-left">
-          <span id="status-time">15:12</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#000">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </div>
-        <div class="status-right">
-          <svg width="17" height="11" viewBox="0 0 18 12" fill="#000">
-            <rect x="0" y="8" width="3" height="4" rx="1"/>
-            <rect x="5" y="5.5" width="3" height="6.5" rx="1"/>
-            <rect x="10" y="3" width="3" height="9" rx="1"/>
-            <rect x="15" y="0.5" width="3" height="11.5" rx="1"/>
-          </svg>
-          <span>5G+</span>
-          <div class="battery">
-            <div class="battery-body">
-              <div class="battery-fill"></div>
-              <span class="battery-text">68</span>
-            </div>
-            <div class="battery-cap"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- En-tête : onglets principaux + avatar -->
+      <!-- En-tête : titre + avatar -->
       <header class="app-header">
-        <nav class="main-tabs" role="tablist" aria-label="Sections principales" id="main-tablist">
-          <button
-            type="button"
-            class="main-tab"
-            role="tab"
-            id="tab-epargne"
-            aria-selected="true"
-            aria-controls="panel-epargne"
-          >Épargne</button>
-          <button
-            type="button"
-            class="main-tab"
-            role="tab"
-            id="tab-especes"
-            aria-selected="false"
-            aria-controls="panel-especes"
-            tabindex="-1"
-          >Espèces</button>
-        </nav>
+        <h1 class="app-title" id="heading-epargne">Épargne</h1>
         <button type="button" class="avatar-btn" id="btn-profile" aria-label="Ouvrir le profil D">D</button>
       </header>
 
       <!-- Contenu défilable -->
       <main class="app-scroll" id="app-scroll">
-        <!-- ===== PANEL ÉPARGNE ===== -->
-        <section class="tab-panel" role="tabpanel" id="panel-epargne" aria-labelledby="tab-epargne">
+        <!-- ===== VUE ÉPARGNE ===== -->
+        <section class="tab-panel" id="panel-epargne" aria-labelledby="heading-epargne">
           <div class="summary-block" id="summary-block">
             <button type="button" class="account-btn" id="btn-account" aria-haspopup="dialog">
               <span id="account-name">Compte-Titres</span>
@@ -1582,75 +1278,6 @@
             </div>
           </section>
         </section>
-
-        <!-- ===== PANEL ESPÈCES ===== -->
-        <section class="tab-panel" role="tabpanel" id="panel-especes" aria-labelledby="tab-especes" hidden>
-          <div class="cash-hero">
-            <div class="cash-label">Solde disponible</div>
-            <div class="balance-row" style="margin-top:4px;">
-              <span class="balance-amount">12,40&nbsp;€</span>
-            </div>
-            <span class="cash-pill">2,5&nbsp;% d'intérêts annuels</span>
-          </div>
-
-          <div class="cash-grid">
-            <button type="button" class="cash-tile" data-quick="carte">
-              <span class="cash-tile-label">Carte</span>
-              <span class="cash-tile-val">Virtuelle</span>
-            </button>
-            <button type="button" class="cash-tile" data-quick="saveback">
-              <span class="cash-tile-label">Saveback</span>
-              <span class="cash-tile-val">1&nbsp;%</span>
-            </button>
-            <button type="button" class="cash-tile" data-quick="roundup">
-              <span class="cash-tile-label">Round up</span>
-              <span class="cash-tile-val">Actif</span>
-            </button>
-          </div>
-
-          <section class="section" aria-labelledby="heading-tx">
-            <div class="section-head">
-              <h2 class="section-title" id="heading-tx">Transactions</h2>
-            </div>
-
-            <div class="asset-list">
-              <button type="button" class="asset-row" data-quick="tx-interets">
-                <span class="asset-icon asset-icon--cash" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 5v14M5 12h14" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="asset-info">
-                  <span class="asset-name">Intérêts versés</span>
-                  <span class="asset-sub">1 déc. · Mensuel</span>
-                </span>
-                <span class="tx-amount is-pos">+0,03&nbsp;€</span>
-              </button>
-
-              <button type="button" class="asset-row" data-quick="tx-plan">
-                <span class="asset-icon asset-icon--nasdaq" aria-hidden="true">NAS<br/>DAQ</span>
-                <span class="asset-info">
-                  <span class="asset-name">Plan NASDAQ100</span>
-                  <span class="asset-sub">25 nov. · Exécuté</span>
-                </span>
-                <span class="tx-amount">&minus;10,00&nbsp;€</span>
-              </button>
-
-              <button type="button" class="asset-row" data-quick="tx-virement">
-                <span class="asset-icon asset-icon--cash" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 19V5M6 11l6-6 6 6" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="asset-info">
-                  <span class="asset-name">Virement reçu</span>
-                  <span class="asset-sub">20 nov. · Compte courant</span>
-                </span>
-                <span class="tx-amount is-pos">+25,00&nbsp;€</span>
-              </button>
-            </div>
-          </section>
-        </section>
       </main>
 
       <!-- Boutons flottants bas -->
@@ -1876,7 +1503,6 @@
       // ===== ÉTAT GLOBAL =====
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const state = {
-        mainTab: 'epargne',
         account: 'cto', // 'cto' | 'pea'
         tf: '1S',
         currentValue: ANCHOR_VALUE,
@@ -1892,15 +1518,6 @@
 
       // ===== DOM REFS =====
       const el = {
-        simStatus: document.getElementById('sim-status'),
-        simStatusText: document.getElementById('sim-status-text'),
-        btnToggleLive: document.getElementById('btn-toggle-live'),
-        btnResetLive: document.getElementById('btn-reset-live'),
-        ampSoft: document.getElementById('amp-soft'),
-        ampFast: document.getElementById('amp-fast'),
-        mainTabs: Array.from(document.querySelectorAll('#main-tablist .main-tab')),
-        panelEpargne: document.getElementById('panel-epargne'),
-        panelEspeces: document.getElementById('panel-especes'),
         summaryBlock: document.getElementById('summary-block'),
         accountName: document.getElementById('account-name'),
         peaEmptyNote: document.getElementById('pea-empty-note'),
@@ -2062,19 +1679,10 @@
         renderDeltaSpan(el.tickerIntc, ASSETS.INTC.dayPct);
       }
 
-      function renderSimBar() {
-        el.simStatus.classList.toggle('is-paused', !state.live);
-        el.simStatusText.textContent = state.live ? 'En direct' : 'En pause';
-        el.btnToggleLive.textContent = state.live ? 'Pause' : 'Reprendre';
-        el.ampSoft.setAttribute('aria-pressed', String(state.amplitude === 'soft'));
-        el.ampFast.setAttribute('aria-pressed', String(state.amplitude === 'fast'));
-      }
-
       function renderAll(flash = false) {
         renderChart();
         renderSummary(flash);
         renderInvestments();
-        renderSimBar();
       }
 
       // ===== OSCILLATION TEMPS RÉEL =====
@@ -2083,7 +1691,7 @@
         if (!state.live) return;
         const interval = state.amplitude === 'fast' ? 1100 : 1550;
         state.liveTimer = setInterval(() => {
-          if (!state.live || state.scrubIndex !== null || state.account === 'pea' || state.mainTab !== 'epargne') return;
+          if (!state.live || state.scrubIndex !== null || state.account === 'pea') return;
 
           const maxStep = state.amplitude === 'fast' ? 0.14 : 0.05;
           const pull = (ANCHOR_VALUE - state.currentValue) * 0.22;
@@ -2113,36 +1721,6 @@
           renderInvestments();
         }, interval);
       }
-
-      // ===== ONGLETS PRINCIPAUX =====
-      function switchMainTab(tabId, focus = false) {
-        state.mainTab = tabId;
-        state.scrubIndex = null;
-        el.chartWrap.classList.remove('is-scrubbing');
-
-        el.mainTabs.forEach((btn) => {
-          const active = btn.id === `tab-${tabId}`;
-          btn.setAttribute('aria-selected', String(active));
-          btn.tabIndex = active ? 0 : -1;
-          if (active && focus) btn.focus();
-        });
-
-        el.panelEpargne.hidden = tabId !== 'epargne';
-        el.panelEspeces.hidden = tabId !== 'especes';
-        document.getElementById('app-scroll').scrollTop = 0;
-        announce(`Onglet ${tabId === 'epargne' ? 'Épargne' : 'Espèces'} affiché.`);
-      }
-
-      el.mainTabs.forEach((btn, idx) => {
-        btn.addEventListener('click', () => switchMainTab(btn.id.replace('tab-', '')));
-        btn.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const next = el.mainTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + el.mainTabs.length) % el.mainTabs.length];
-            switchMainTab(next.id.replace('tab-', ''), true);
-          }
-        });
-      });
 
       // ===== ONGLETS PÉRIODE =====
       function switchTimeframe(tf, focus = false) {
@@ -2242,44 +1820,6 @@
       document.getElementById('promo-close').addEventListener('click', () => {
         el.promoWrap.hidden = true;
         announce('Bannière promotionnelle fermée.');
-      });
-
-      // ===== CONTRÔLES SIMULATION =====
-      el.btnToggleLive.addEventListener('click', () => {
-        state.live = !state.live;
-        renderSimBar();
-        renderChart();
-        scheduleLive();
-        announce(state.live ? 'Simulation reprise.' : 'Simulation en pause.');
-      });
-
-      el.btnResetLive.addEventListener('click', () => {
-        state.currentValue = ANCHOR_VALUE;
-        state.account = 'cto';
-        el.accountName.textContent = 'Compte-Titres';
-        el.promoWrap.hidden = false;
-        state.scrubIndex = null;
-        el.chartWrap.classList.remove('is-scrubbing');
-        ASSETS.NVDA.dayPct = 5.18;
-        ASSETS.ANTH.dayPct = 1.48;
-        ASSETS.INTC.dayPct = -0.62;
-        renderTickers();
-        renderAll(false);
-        announce('Simulation réinitialisée à 25,33 €.');
-      });
-
-      el.ampSoft.addEventListener('click', () => {
-        state.amplitude = 'soft';
-        renderSimBar();
-        scheduleLive();
-        announce('Amplitude douce activée.');
-      });
-
-      el.ampFast.addEventListener('click', () => {
-        state.amplitude = 'fast';
-        renderSimBar();
-        scheduleLive();
-        announce('Amplitude dynamique activée.');
       });
 
       // ===== BOTTOM SHEET + FOCUS TRAP =====
@@ -2490,13 +2030,7 @@
       const QUICK_INFO = {
         plans: ['Plans d\'épargne', '1 plan actif simulé : 10,00\u00a0€ / mois sur NASDAQ100 USD (Acc), sans frais d\'ordre.'],
         ordres: ['Ordres', 'Aucun ordre en attente sur votre Compte-Titres simulé.'],
-        stats: ['Statistiques', 'Répartition simulée : 100\u00a0% ETF Actions (NASDAQ100 USD Acc).'],
-        carte: ['Carte Trade Republic', 'Carte virtuelle active (donnée simulée).'],
-        saveback: ['Saveback 1 %', '1\u00a0% de vos paiements par carte réinvestis dans votre plan d\'épargne (simulé).'],
-        roundup: ['Round up', 'Arrondi à l\'euro supérieur activé (simulé).'],
-        'tx-interets': ['Intérêts versés', 'Montant : +0,03\u00a0€ · Date : 1 déc. 2026 · Taux annuel : 2,5\u00a0% (simulé).'],
-        'tx-plan': ['Plan NASDAQ100', 'Montant : \u221210,00\u00a0€ · Date : 25 nov. 2026 · Statut : Exécuté (simulé).'],
-        'tx-virement': ['Virement reçu', 'Montant : +25,00\u00a0€ · Date : 20 nov. 2026 · Statut : Crédité (simulé).']
+        stats: ['Statistiques', 'Répartition simulée : 100\u00a0% ETF Actions (NASDAQ100 USD Acc).']
       };
 
       document.querySelectorAll('[data-quick]').forEach((btn) => {
@@ -2509,9 +2043,8 @@
       document.getElementById('btn-profile').addEventListener('click', (e) => {
         openSheet('Profil (D)', `
           <p class="sheet-note">Compte de démonstration local. Aucune donnée personnelle ni connexion bancaire.</p>
-          <div class="sheet-stat-grid">
+          <div class="sheet-stat-grid" style="grid-template-columns:1fr;">
             <div class="sheet-stat"><span class="sheet-stat-k">Compte-Titres</span><span class="sheet-stat-v">${fmtEuro(state.currentValue)}</span></div>
-            <div class="sheet-stat"><span class="sheet-stat-k">Espèces</span><span class="sheet-stat-v">12,40&nbsp;€</span></div>
           </div>
         `, e.currentTarget);
       });
